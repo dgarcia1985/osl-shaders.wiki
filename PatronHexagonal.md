@@ -91,7 +91,7 @@ Dividiremos el vector de coordenadas de texturas en rectángulos del doble del t
     <span style="color:#2323EF;">int</span> **Zones**=0;<br>
     <span style="color:#2323EF;">int</span> **Tile**=0;<br>
     
-    Después en la variable Zones divido el vector Y de manera que tenga un valor de 0 o 1 alternándose con una distancia de la altura del hexágono.
+   Después en la variable Zones divido el vector Y de manera que tenga un valor de 0 o 1 alternándose con una distancia de la altura del hexágono.
      
    **Zones**=(<span style="color:#2323EF;">int</span>(((Vector[1]/A2))-**coordy**) % 2);
  
