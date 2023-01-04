@@ -4,12 +4,12 @@ Con este patrón buscaba realizar una división del espacio en plano. Las caract
 
 Vamos a ver el dibujo a realizar.
 
-![Patrón hexagonal](Img/hexagonos.svg)
+![Patrón hexagonal](Img/hexconc/hexagonos.svg)
 
 Ahora vamos a recopilar todos los datos necesarios para repetir este dibujo en nuestro patrón.
 Lo primero que debemos tener en cuenta es cual es el motivo mínimo que podemos colocar en un rectángulo. Con ese motivo crearemos la baldosa que repetiremos por todo el plano.
 
-![Tesela hexagonal](Img/hexagonos2.svg)
+![Tesela hexagonal](Img/hexconc/hexagonos2.svg)
 
 Si nos fijamos en ese trozo de dibujo podemos ver que repitiendo ese motivo, podemos llevar cualquier plano con el patrón de hexágonos, siempre y cuando lo reflejemos en los ejes x e y.
 
@@ -17,7 +17,7 @@ Una vez tenemos el motivo que repetiremos vamos a calcular todos los puntos nece
 
 Por lo tanto necesitamos las coordenadas de los centros del hexágono y de los puntos medios de los lados que se encuentran dentro de nuestro motivo.
 
-![Medidas del hexágono](Img/hexagonos3.svg)
+![Medidas del hexágono](Img/hexconc/hexagonos3.svg)
 
 La medida total del ancho del motivo será igual a 1,5, ya que dentro del mismo caben un radio del hexágono regular y medio lado.
 
@@ -25,34 +25,34 @@ El alto del motivo coincide con la altura de los triángulos equiláteros en los
 
 Se puede calcular fácilmente con el teorema de Pitágoras o mediante el coseno de 30.
 
-![Datos del hexágono](Img/hexagonosDatos.svg)
+![Datos del hexágono](Img/hexconc/hexagonosDatos.svg)
 
 Con estos datos según el teorema de Pitágoras podemos deducir que:
 
-![Altura del hexágono](Img/formulaAltura.svg)
+![Altura del hexágono](Img/hexconc/formulaAltura.svg)
 
 Podemos comprobar que esto coincide con el coseno de 30 teniendo un valor de **0,866025404**
 
 Con estos datos vamos a calcular cuantos centros de hexágono hay dentro de nuestro motivo.
 
-![Centros hexágonos](Img/hexagonosCentros.svg)
+![Centros hexágonos](Img/hexconc/hexagonosCentros.svg)
 
 Con estos datos podemos saber las coordenadas de **C1** y **C2**
 
-![Coordenadas de Centros](Img/coordCentros.svg)
+![Coordenadas de Centros](Img/hexconc/coordCentros.svg)
 
 Ahora procedemos a calcular los puntos medios de los lados.
 
-![Puntos medios hexágonos](Img/hexagonosVertices.svg)
+![Puntos medios hexágonos](Img/hexconc/hexagonosVertices.svg)
 
 Los puntos **V1** y **V3** los sabemos automáticamente con los cálculos que ya hemos realizado. El punto **V2** se encuentra en la mitad de lado de medida 1, esto lo convierte en el vértice superior de un triángulo equilátero con lado 0,5. Por lo tanto su altura (coordenada Y) será la mitad de la altura de nuestro motivo. Su coordenada en X será de 0,75 ya que se encuentra en el punto medio entre dos vértices del hexágono.
 
-![Centros hexágonos](Img/coordVectores.svg)
+![Centros hexágonos](Img/hexconc/coordVectores.svg)
 
 
 Este patrón no puede desarrollarse en 3 dimensiones de manera que se pueda proyectar de forma cúbica ya que al tener el motivo un ancho distinto del alto, tengo que elegir que el eje Z tenga uno de los dos tamaños.
 
-![Patrón en 3D](Img/xyz.png)
+![Patrón en 3D](Img/hexconc/xyz.png)
 
 En la imagen se puede apreciar que el patrón aparece en el plano **XY** e **YZ**, sin embargo el plano **XZ** está dividido en una retícula de 1,5 **X** 1,5 y crea un dibujo diferente. 
 
@@ -71,7 +71,7 @@ Después definimos los valores de entrada y salida del shader, en este caso la e
 Centers mostrará la distancia de cada punto al centro más cercano, Middle Points mostrará la distancia de cada punto al punto medio más cercano y Zones asigna valores de 0,25 en 0,25 en grupos de 4 hexágonos entre 0,25 y 1. 
 
 <span style="color:#23EF23;">surface</span> **Hexagonos**(<span style="color:#2323EF;">vector</span> Vector=0,<br> 
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;<span style="color:#23EF23;">output</span><span style="color:#2323EF;">float</span> **Pattern**=0[[<span style="color:#2323EF;">string</span> label=<span style="color:#EF03EF;">"Pattern"</span>]],<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;<span style="color:#23EF23;">output</span> <span style="color:#2323EF;">float</span> **Pattern**=0[[<span style="color:#2323EF;">string</span> label=<span style="color:#EF03EF;">"Pattern"</span>]],<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;<span style="color:#23EF23;">output</span> <span style="color:#2323EF;">float</span> **CentersD**=0[[<span style="color:#2323EF;">string</span> label=<span style="color:#EF03EF;">"Centers"</span>]],<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;<span style="color:#23EF23;">output</span> <span style="color:#2323EF;">float</span> **MiddleD**=0[[<span style="color:#2323EF;">string</span> label=<span style="color:#EF03EF;">"Middle Points"</span>]],<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;<span style="color:#23EF23;">output</span> <span style="color:#2323EF;">float</span> **ZonesC**=0[[<span style="color:#2323EF;">string</span> label=<span style="color:#EF03EF;">"Zones"</span>]]
@@ -81,7 +81,7 @@ Ha continuación vamos a dividir el espacio para dibujar nuestro motivo.
 
 Para ello vamos a utilizar la función mod que nos devuelve el modulo para dividir las coordenadas del vector de entrada.
 
-![Módulo de hexágonos](Img/hexagonosModulos.svg)
+![Módulo de hexágonos](Img/hexconc/hexagonosModulos.svg)
 
 Dividiremos el vector de coordenadas de texturas en rectángulos del doble del tamaño del motivo. También inicializo las variables Zones y Tile que me permitirán separar los hexágonos en el eje Y. 
 
@@ -188,19 +188,19 @@ Una vez hemos calculado que Vector y que centro son los más cercanos a la coord
 
 Por último necesitamos hallar la distancia que existe entre la intersección del segmento que une el centro más cercano y el punto medio más cercano, con la línea perpendicular al mismo que pasa por el punto evaluado por el shader. Para ello vamos a ver como calcular esa distancia.
 
-![Dibujo Cálculo de distancia](Img/calculo.svg)
+![Dibujo Cálculo de distancia](Img/hexconc/calculo.svg)
 
 Del dibujo anterior podemos obtener la longitud de los segmentos **a**, **b** y **c** calculando las distancias entre el Centro más cercano, el punto medio más cercano y las coordenadas de textura actuales, para calcular el valor de **d** podemos crear un sistema de ecuaciones aplicando el teorema de Pitágoras.
 
-![Cálculo de distancia 1](Img/calculo2.svg)
+![Cálculo de distancia 1](Img/hexconc/calculo2.svg)
 
 Vamos a despejar el valor de e² en la primera ecuación para sustituirlo en la segunda.
 
-![Cálculo de distancia 2](Img/calculo3.svg)
+![Cálculo de distancia 2](Img/hexconc/calculo3.svg)
 
 A continuación desarrollamos (b-d)² y despejamos el valor de d
 
-![Cálculo de distancia 3](Img/calculo4.svg)
+![Cálculo de distancia 3](Img/hexconc/calculo4.svg)
 
 Una vez tenemos el cálculo podemos escribir el resultado en la salida **Pattern**
 
@@ -220,17 +220,17 @@ Para que el dibujo sea el buscado hay que restar el resultado anterior a 1-la di
 Por último vamos a ver algunos ejemplos de la textura en funcionamiento.
 
 #### Patrón conectado a un ColorRamp con interpolación constante.
-![Patrón hexagonal constante](Img/hexconst.png)
+![Patrón hexagonal constante](Img/hexconc/hexconst.png)
 
 #### Patrón conectado a un ColorRamp con interpolación lineal
-![Patrón hexagonal lineal](Img/hexlin.png)
+![Patrón hexagonal lineal](Img/hexconc/hexlin.png)
 
 
 #### Centros
-![Centros de los hexágonos](Img/centros.png)
+![Centros de los hexágonos](Img/hexconc/centros.png)
 
 #### Puntos Medios
-![Puntos medios de los hexágonos](Img/medios.png)
+![Puntos medios de los hexágonos](Img/hexconc/medios.png)
 
 #### Zonas conectadas a un ColorRamp
-![Zonas](Img/zonas.png)
+![Zonas](Img/hexconc/zonas.png)
