@@ -106,7 +106,6 @@ En el siguiente paso reflejamos las coordenadas en todos los ejes para reducir n
  A los puntos calculados en el plano **XY** añadimos los puntos equivalentes en el plano **YZ**, los puntos en el plano **XZ** los he ajustado mirando el resultado ya que como se comentó antes no puede generarse la textura igual en el plano **YZ** y **XZ** de forma simultánea.
  
    <span style="color:#2323EF;">vector</span> **Middle**[8]={<span style="color:#2323EF;">vector</span>(0,A,0),<br>
-    <span style="color:#2323EF;">vector</span>
     <span style="color:#2323EF;">vector</span>(1.5,0,0),<br>
     <span style="color:#2323EF;">vector</span>(0,HA,0.75),<br>
     <span style="color:#2323EF;">vector</span>(0,0,1.5),<br>
