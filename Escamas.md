@@ -304,6 +304,7 @@ Aquí podemos ver la salida Zonas con cuatro valores conectados a un color ramp 
 ![4 Zonas](Img/scales/Zonas.png)
 
 Aquí tenemos la salida **Zones2** como vector de entrada de una textura Wave conectada a un color ramp que recorre todo el espectro HSV.
+
 ![Salida de Zonas 2](Img/scales/Zonas2.png)
 
 Por último una aplicación de la textura en una escena
